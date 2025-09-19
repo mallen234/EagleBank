@@ -1,6 +1,7 @@
 package com.marcus.submission.application.application.transformer;
 
 import com.marcus.submission.application.application.model.CreateBankAccountRequest;
+import com.marcus.submission.application.application.model.UpdateBankAccountRequest;
 import com.marcus.submission.application.application.model.BankAccountResponse;
 import com.marcus.submission.application.application.repository.entity.BankAccountEntity;
 import com.marcus.submission.application.application.repository.entity.UserEntity;
@@ -42,6 +43,17 @@ public class BankAccountTransformer {
         response.setUpdatedTimestamp(entity.getUpdatedTimestamp());
         
         return response;
+    }
+    
+    public BankAccountEntity updateBankAccountEntity(BankAccountEntity entity, UpdateBankAccountRequest updateRequest) {
+        if (updateRequest.getName() != null) {
+            entity.setName(updateRequest.getName());
+        }
+        if (updateRequest.getAccountType() != null) {
+            entity.setAccountType(updateRequest.getAccountType());
+        }
+        entity.setUpdatedTimestamp(LocalDateTime.now());
+        return entity;
     }
     
     private String generateAccountNumber() {
